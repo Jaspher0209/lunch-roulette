@@ -2,7 +2,7 @@ import { Grid, Button, Stack, Link } from '@mui/material';
 import { Container } from '@mui/system';
 import { useState } from "react"
 
-export default function RestaurantCard({ name, emoji, count, onVote }) {
+export default function RestaurantCard({ name, count, onVote }) {
   // ------using useState() instead------
   // let count = 0;
   // function vote(){
@@ -21,7 +21,7 @@ export default function RestaurantCard({ name, emoji, count, onVote }) {
     <Grid container spacing={0} direction="row" sx={{ justifyContent: "center", alignItems: "center", }}>
       <Grid size={3} spacing={0.5}>
         <Link href="#menu" underline="none">
-          <h3><span className="emoji">{emoji}</span> {name}</h3>
+          <h3>{name}</h3>
         </Link>
       </Grid>
       <Grid size={2}>
@@ -31,7 +31,7 @@ export default function RestaurantCard({ name, emoji, count, onVote }) {
         </Stack>
       </Grid>
       <Grid size={2}>
-          {count >= 3 && <span className="hot"> 🔥Popular</span>}
+          {count >= 3 && <span className="hot"> Popular</span>}
       </Grid>
     </Grid>
 
