@@ -1,5 +1,6 @@
-import { useState ,useEffect } from "react";
+import { useState, useEffect } from "react";
 import useCountdown from "../hooks/useCountdown";
+import { LinearProgress } from "@mui/material";
 
 export default function Countdown() {
     //const [seconds, setSeconds] = useState(30);
@@ -24,5 +25,6 @@ export default function Countdown() {
     // }, []);
 
     const seconds = useCountdown(30);
-    return <p> Voting closes in {seconds}s </p>
+    
+    return <LinearProgress variant="determinate" value={seconds} aria-label="Export data"/>
 }

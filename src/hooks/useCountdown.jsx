@@ -1,5 +1,4 @@
 import { useState ,useEffect } from "react";
-
 export default function useCountdown(start) {
     const [seconds, setSeconds] = useState(start);
 
@@ -9,5 +8,7 @@ export default function useCountdown(start) {
         }, 1000);
         return () => clearInterval(id);
     }, []);
-    return seconds;
+
+    const progress = start > 0 ? (seconds / start) * 100 : 0;
+    return progress;
 }

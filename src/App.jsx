@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import RestaurantCard from './components/RestaurantCard'
 import LeaderBanner from './components/Leaderbanner'
-import './App.css'
 import Countdown from './components/Countdown'
+import './App.css'
+import { Button, Container, Grid, Stack, TextField } from '@mui/material'
 
 const starting = [
-  { id: "ramen", name: "Ramen Road", emoji: "🍜" },
-  { id: "pizza", name: "Pizza Palace", emoji: "🍕" },
-  { id: "sushi", name: "Sushi Go", emoji: "🍣" },
-  { id: "taco", name: "Taco Town", emoji: "🌮" },
-  { id: "burger", name: "Burger Barn", emoji: "🍔" }
+  { id: "ramen", name: "Ramen Road"},
+  { id: "pizza", name: "Pizza Palace"},
+  { id: "sushi", name: "Sushi Go"},
+  { id: "taco", name: "Taco Town"},
+  { id: "burger", name: "Burger Barn"}
 ];
 
 function winnerOf(restaurants, votes) {
@@ -26,7 +24,7 @@ export default function App() {
   const leader = winnerOf(restaurants, votes);
 
   useEffect(() => {
-    document.title = "👑" + leader;
+    document.title = leader;
   }, [leader]);
 
   function vote(id) {
@@ -34,22 +32,24 @@ export default function App() {
   }
 
   function add() {
-    const newOne = { id: crypto.randomUUID(), name: text, emoji: "🍜" };
+    const newOne = { id: crypto.randomUUID(), name: text};
     setRestaurants([newOne, ...restaurants]);
     setVotes({ ...votes, [newOne.id]: 0 });
     setText("");
   }
 
   return (
-    <div>
-      <LeaderBanner leader={leader} />
-      <Countdown />
-      {restaurants.map(r => (<RestaurantCard key={r.id} name={r.name} emoji={r.emoji} count={votes[r.id]} onVote={() => vote(r.id)} />))}
-      <form onSubmit={e => { e.preventDefault(); add(); }}>
-        <input value={text} onChange={e => setText(e.target.value)} placeholder="Suggest a Restaurant" />
-        <p>You're suggesting: {text}</p>
-        <button>Add</button>
-      </form>
-    </div>
+    <Container>
+      <Stack spacing={3} direction="column">
+        <LeaderBanner leader={leader} />
+        <Countdown />
+        <form onSubmit={e => { e.preventDefault(); add(); }}>
+          <p>You're suggesting: {text}</p>
+          <TextField variant="standard" value={text} onChange={e => setText(e.target.value)} placeholder="Suggest a Restaurant" />
+          <Button variant="text">Add</Button>
+        </form>
+        {restaurants.map(r => (<RestaurantCard key={r.id} name={r.name} count={votes[r.id]} onVote={() => vote(r.id)} />))}
+      </Stack>
+    </Container>
   )
 }
